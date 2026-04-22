@@ -1,0 +1,21 @@
+Metadata-Version: 2.4
+Name: tradepilot-ai-api
+Version: 0.1.0
+Summary: FastAPI backend foundation for TradePilot AI.
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: fastapi<1.0,>=0.115
+Requires-Dist: uvicorn[standard]<1.0,>=0.32
+Requires-Dist: sqlalchemy<3.0,>=2.0
+Requires-Dist: asyncpg<1.0,>=0.30
+Requires-Dist: redis[hiredis]<6.0,>=5.2
+Requires-Dist: pydantic-settings<3.0,>=2.6
+Requires-Dist: python-dotenv<2.0,>=1.0
+Provides-Extra: dev
+Requires-Dist: httpx<1.0,>=0.28; extra == "dev"
+Requires-Dist: pytest<9.0,>=8.3; extra == "dev"
+Requires-Dist: ruff<1.0,>=0.7; extra == "dev"
+
+# TradePilot AI API
+
+FastAPI service foundation for TradePilot AI, including versioned routes, async infrastructure scaffolding, and realtime placeholders.

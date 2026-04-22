@@ -1,0 +1,29 @@
+# Node
+node_modules/
+dist/
+coverage/
+.vite/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Environment files
+.env
+*.env.local
+apps/web/.env
+apps/api/.env
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local tooling
+.qodo/

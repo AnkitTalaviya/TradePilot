@@ -1,0 +1,11 @@
+import { APP_NAME } from "@tradepilot/shared";
+
+export const runtimeConfig = {
+  appName: import.meta.env.VITE_APP_NAME ?? APP_NAME,
+  apiBaseUrl:
+    import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8000/api/v1",
+  wsBaseUrl:
+    import.meta.env.VITE_WS_BASE_URL ??
+    "ws://localhost:8000/api/v1/ws/market-stream",
+  defaultRefreshMs: Number(import.meta.env.VITE_DEFAULT_REFRESH_MS ?? 45000)
+};

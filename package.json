@@ -1,0 +1,28 @@
+{
+  "name": "tradepilot-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Production-style monorepo foundation for the TradePilot AI platform.",
+  "workspaces": [
+    "apps/web",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n web,api -c cyan,green \"npm run dev:web\" \"npm run dev:api\"",
+    "dev:web": "npm --prefix apps/web run dev",
+    "build:web": "npm --prefix apps/web run build",
+    "preview:web": "npm --prefix apps/web run preview",
+    "typecheck:web": "npm --prefix apps/web run typecheck",
+    "dev:api": "python -m uvicorn app.main:app --app-dir apps/api --reload --host 0.0.0.0 --port 8000",
+    "check:api": "python -m compileall apps/api/app",
+    "lint:api": "python -m ruff check apps/api/app"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0",
+    "python": ">=3.11"
+  }
+}

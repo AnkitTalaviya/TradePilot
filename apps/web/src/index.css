@@ -1,0 +1,59 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --tp-background: 8 13 25;
+  --tp-surface: 15 23 42;
+  --tp-surface-alt: 20 31 56;
+  --tp-border: 51 65 85;
+  --tp-muted: 100 116 139;
+  --tp-text: 226 232 240;
+  --tp-success: 52 211 153;
+  --tp-warning: 251 191 36;
+  --tp-danger: 248 113 113;
+  --tp-info: 56 189 248;
+  --tp-accent: 59 130 246;
+  --tp-accent-soft: 30 41 59;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    @apply bg-background font-sans text-text;
+    margin: 0;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+@layer utilities {
+  .scrollbar-subtle {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(71, 85, 105, 0.6) transparent;
+  }
+
+  .scrollbar-subtle::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  .scrollbar-subtle::-webkit-scrollbar-thumb {
+    background: rgba(71, 85, 105, 0.45);
+    border-radius: 999px;
+  }
+}
