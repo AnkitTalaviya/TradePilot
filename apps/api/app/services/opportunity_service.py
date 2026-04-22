@@ -1,11 +1,18 @@
+from app.providers.base import TradingDataProvider
+from app.providers.registry import get_data_provider
 from app.schemas.opportunities import OpportunityItem, TopOpportunitiesResponse
 from app.services.scanner_service import ScannerService
 from app.utils.time import utc_now_iso
 
 
 class OpportunityService:
-    def __init__(self, scanner_service: ScannerService | None = None) -> None:
-        self.scanner_service = scanner_service or ScannerService()
+    def __init__(
+        self,
+        scanner_service: ScannerService | None = None,
+        provider: TradingDataProvider | None = None,
+    ) -> None:
+        active_provider = provider or get_data_provider()
+        self.scanner_service = scanner_service or ScannerService(provider=active_provider)
 
     def get_top_opportunities(self, limit: int = 5) -> TopOpportunitiesResponse:
         ranked_candidates = self.scanner_service.build_ranked_candidates()[:limit]

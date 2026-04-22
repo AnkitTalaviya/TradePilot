@@ -7,6 +7,7 @@ Description-Content-Type: text/markdown
 Requires-Dist: fastapi<1.0,>=0.115
 Requires-Dist: uvicorn[standard]<1.0,>=0.32
 Requires-Dist: sqlalchemy<3.0,>=2.0
+Requires-Dist: aiosqlite<1.0,>=0.20
 Requires-Dist: asyncpg<1.0,>=0.30
 Requires-Dist: redis[hiredis]<6.0,>=5.2
 Requires-Dist: pydantic-settings<3.0,>=2.6

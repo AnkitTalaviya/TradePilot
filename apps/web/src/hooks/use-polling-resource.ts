@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 interface UsePollingResourceOptions {
   pollingMs?: number;
   enabled?: boolean;
+  deps?: unknown[];
 }
 
 export interface PollingResourceState<T> {
@@ -17,12 +18,17 @@ export function usePollingResource<T>(
   fetcher: () => Promise<T>,
   options?: UsePollingResourceOptions
 ): PollingResourceState<T> {
-  const { enabled = true, pollingMs } = options ?? {};
+  const { enabled = true, pollingMs, deps = [] } = options ?? {};
   const [data, setData] = useState<T | null>(null);
   const [isLoading, setIsLoading] = useState(enabled);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const mountedRef = useRef(true);
+  const fetcherRef = useRef(fetcher);
+
+  useEffect(() => {
+    fetcherRef.current = fetcher;
+  }, [fetcher]);
 
   async function load(background = false) {
     if (!enabled) {
@@ -36,7 +42,7 @@ export function usePollingResource<T>(
     }
 
     try {
-      const result = await fetcher();
+      const result = await fetcherRef.current();
 
       if (!mountedRef.current) {
         return;
@@ -80,7 +86,7 @@ export function usePollingResource<T>(
       mountedRef.current = false;
       window.clearInterval(intervalId);
     };
-  }, [enabled, fetcher, pollingMs]);
+  }, [enabled, pollingMs, ...deps]);
 
   return {
     data,

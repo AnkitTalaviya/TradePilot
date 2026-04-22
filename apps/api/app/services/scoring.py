@@ -115,7 +115,9 @@ def _build_key_reasons(
         reasons.append(f"{candidate.sector} is one of the stronger groups on the day.")
 
     if not reasons:
-        reasons.append("The setup is supported by balanced quality inputs rather than a single factor.")
+        reasons.append(
+            "The setup is supported by balanced quality inputs rather than a single factor."
+        )
 
     return reasons[:3]
 
@@ -170,9 +172,7 @@ def score_candidate(candidate: ScoreInput) -> ScoredCandidate:
     confidence = int(
         round(
             clamp(
-                (score * 0.62)
-                + (candidate.sentiment_score * 0.2)
-                + ((100 - risk_score) * 0.18),
+                (score * 0.62) + (candidate.sentiment_score * 0.2) + ((100 - risk_score) * 0.18),
                 25,
                 95,
             )
@@ -211,4 +211,6 @@ def rank_candidates(candidates: list[ScoredCandidate]) -> list[ScoredCandidate]:
         key=lambda item: (-item.score, -item.momentum_score, -item.sentiment_score, item.symbol),
     )
 
-    return [replace(candidate, rank=index) for index, candidate in enumerate(sorted_candidates, start=1)]
+    return [
+        replace(candidate, rank=index) for index, candidate in enumerate(sorted_candidates, start=1)
+    ]

@@ -24,7 +24,7 @@ class Settings(BaseSettings):
     log_level: str = Field(default="INFO", validation_alias="LOG_LEVEL")
     data_provider: str = Field(default="mock", validation_alias="DATA_PROVIDER")
     database_url: str = Field(
-        default="postgresql+asyncpg://tradepilot:tradepilot@localhost:5432/tradepilot",
+        default="sqlite+aiosqlite:///./tradepilot.db",
         validation_alias="DATABASE_URL",
     )
     redis_url: str = Field(

@@ -4,10 +4,13 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_asyn
 
 from app.core.config import settings
 
+is_sqlite = settings.database_url.startswith("sqlite")
+
 engine = create_async_engine(
     settings.database_url,
-    pool_pre_ping=True,
+    pool_pre_ping=not is_sqlite,
     future=True,
+    connect_args={"check_same_thread": False} if is_sqlite else {},
 )
 
 SessionFactory = async_sessionmaker(

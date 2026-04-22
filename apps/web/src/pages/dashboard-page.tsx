@@ -1,18 +1,21 @@
 import { Activity, Globe2, Newspaper, ShieldAlert, TrendingUp } from "lucide-react";
 import type { MarketMover } from "@/api/market";
 import type { OpportunityItem } from "@/api/opportunities";
-import { Badge, type BadgeTone } from "@/components/ui/badge";
-import { EmptyState } from "@/components/ui/empty-state";
-import { ErrorState } from "@/components/ui/error-state";
-import { LoadingState } from "@/components/ui/loading-state";
-import { RefreshButton } from "@/components/ui/refresh-button";
 import { PageHeader } from "@/components/layout/page-header";
 import { SectionCard } from "@/components/cards/section-card";
 import { StatCard } from "@/components/cards/stat-card";
+import { Badge, type BadgeTone } from "@/components/ui/badge";
+import { EmptyState } from "@/components/ui/empty-state";
+import { ErrorState } from "@/components/ui/error-state";
+import { FeedbackNotice } from "@/components/ui/feedback-notice";
+import { LoadingState } from "@/components/ui/loading-state";
+import { OpportunityActionButtons } from "@/components/ui/opportunity-action-buttons";
+import { RefreshButton } from "@/components/ui/refresh-button";
 import { useMarketMovers } from "@/hooks/use-market-movers";
 import { useMarketOverview } from "@/hooks/use-market-overview";
 import { useNews } from "@/hooks/use-news";
 import { useOpportunities } from "@/hooks/use-opportunities";
+import { useOpportunityActions } from "@/hooks/use-opportunity-actions";
 import {
   formatCompactNumber,
   formatCurrency,
@@ -74,7 +77,12 @@ function renderMoverList(title: string, items: MarketMover[], tone: BadgeTone) {
   );
 }
 
-function renderOpportunityList(items: OpportunityItem[]) {
+function renderOpportunityList(
+  items: OpportunityItem[],
+  onSave: (symbol: string) => void,
+  onDismiss: (symbol: string) => void,
+  onAddToWatchlist: (symbol: string) => void
+) {
   return (
     <div className="space-y-3">
       {items.map((item) => (
@@ -111,6 +119,14 @@ function renderOpportunityList(items: OpportunityItem[]) {
               </Badge>
             ))}
           </div>
+          <div className="mt-4">
+            <OpportunityActionButtons
+              compact
+              onSave={() => onSave(item.symbol)}
+              onDismiss={() => onDismiss(item.symbol)}
+              onAddToWatchlist={() => onAddToWatchlist(item.symbol)}
+            />
+          </div>
         </div>
       ))}
     </div>
@@ -122,6 +138,7 @@ export function DashboardPage() {
   const movers = useMarketMovers();
   const opportunities = useOpportunities();
   const news = useNews();
+  const opportunityActions = useOpportunityActions();
 
   const refreshAll = async () => {
     await Promise.all([
@@ -149,7 +166,7 @@ export function DashboardPage() {
       <PageHeader
         eyebrow="Market Command"
         title="Market overview and ranked research flow"
-        description="This MVP slice stitches together market posture, scanner output, latest news, and opportunity ranking through the API layer. It is intentionally local-data first, but the service seams are ready for real provider adapters."
+        description="This MVP slice now flows directly into persistence: opportunities can be saved, dismissed, or routed into the default watchlist without leaving the main market view."
         actions={
           <div className="flex flex-wrap items-center gap-3">
             {marketTimestamp ? (
@@ -159,6 +176,14 @@ export function DashboardPage() {
           </div>
         }
       />
+
+      {opportunityActions.feedback ? (
+        <FeedbackNotice
+          tone={opportunityActions.feedback.tone}
+          message={opportunityActions.feedback.message}
+          onDismiss={opportunityActions.clearFeedback}
+        />
+      ) : null}
 
       {overview.isLoading && !overview.data ? (
         <LoadingState label="Loading market overview and desk posture..." />
@@ -241,7 +266,7 @@ export function DashboardPage() {
       <div className="grid gap-6 xl:grid-cols-[1.05fr,0.95fr]">
         <SectionCard
           title="Top opportunities"
-          description="These are the highest-ranked research candidates from the live scanner and scoring engine."
+          description="The highest-ranked research candidates can now be promoted into saved or watchlist state directly from the dashboard."
           headerSlot={<Badge tone="info">Ranking engine</Badge>}
         >
           {opportunities.isLoading && !opportunities.data ? (
@@ -252,7 +277,12 @@ export function DashboardPage() {
               onRetry={() => void opportunities.refresh()}
             />
           ) : opportunities.data && opportunities.data.items.length ? (
-            renderOpportunityList(opportunities.data.items.slice(0, 4))
+            renderOpportunityList(
+              opportunities.data.items.slice(0, 4),
+              (symbol) => void opportunityActions.saveOpportunityAction(symbol),
+              (symbol) => void opportunityActions.dismissOpportunityAction(symbol),
+              (symbol) => void opportunityActions.addToDefaultWatchlist(symbol)
+            )
           ) : (
             <EmptyState
               title="No opportunities available"
@@ -291,7 +321,7 @@ export function DashboardPage() {
                     </Badge>
                     <Badge tone="neutral">{item.catalyst_type}</Badge>
                     <span className="text-xs uppercase tracking-[0.16em] text-slate-500">
-                      {item.source} · {formatTimestamp(item.published_at)}
+                      {item.source} | {formatTimestamp(item.published_at)}
                     </span>
                   </div>
                   <h3 className="mt-3 font-display text-lg font-semibold text-white">
@@ -337,39 +367,35 @@ export function DashboardPage() {
 
       <SectionCard
         title="Why this slice matters"
-        description="The platform is now behaving like a real research terminal instead of a static scaffold."
+        description="The platform now behaves more like a working research terminal than a read-only demo."
       >
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           <div className="rounded-2xl border border-border/60 bg-background/45 p-4">
             <Globe2 className="h-5 w-5 text-info" />
             <p className="mt-3 font-medium text-white">Market overview</p>
             <p className="mt-2 text-sm leading-6 text-slate-400">
-              Index posture, breadth, volatility, and risk regime are now served
-              through the API.
+              Index posture, breadth, volatility, and risk regime are served through the API.
             </p>
           </div>
           <div className="rounded-2xl border border-border/60 bg-background/45 p-4">
             <Activity className="h-5 w-5 text-success" />
             <p className="mt-3 font-medium text-white">Scanner candidates</p>
             <p className="mt-2 text-sm leading-6 text-slate-400">
-              Scores are derived from momentum, relative volume, sentiment, sector
-              strength, and risk penalties.
+              Ranked names can now be pushed into saved or watchlist state from the same surface.
             </p>
           </div>
           <div className="rounded-2xl border border-border/60 bg-background/45 p-4">
             <Newspaper className="h-5 w-5 text-warning" />
             <p className="mt-3 font-medium text-white">Narrative context</p>
             <p className="mt-2 text-sm leading-6 text-slate-400">
-              News items are linked to symbols and translated into usable sentiment
-              inputs for ranking.
+              News stays linked to symbols and continues feeding usable sentiment inputs.
             </p>
           </div>
           <div className="rounded-2xl border border-border/60 bg-background/45 p-4">
             <ShieldAlert className="h-5 w-5 text-danger" />
-            <p className="mt-3 font-medium text-white">Risk visibility</p>
+            <p className="mt-3 font-medium text-white">Research memory</p>
             <p className="mt-2 text-sm leading-6 text-slate-400">
-              Each opportunity carries warnings so the app remains research-first,
-              not blind automation.
+              Opportunity state and paper trading now persist, so the app can support an actual workflow.
             </p>
           </div>
         </div>

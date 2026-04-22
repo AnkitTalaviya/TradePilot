@@ -6,6 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api.router import api_router
 from app.core.config import settings
 from app.core.logging import configure_logging
+from app.db.init_db import initialize_database
 from app.db.redis import close_redis_client
 from app.db.session import close_database_engine
 
@@ -13,6 +14,7 @@ from app.db.session import close_database_engine
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     configure_logging(settings.log_level)
+    await initialize_database()
     yield
     await close_redis_client()
     await close_database_engine()

@@ -1,5 +1,7 @@
 from enum import StrEnum
 
+from pydantic import BaseModel
+
 
 class MarketStatus(StrEnum):
     OPEN = "open"
@@ -46,3 +48,18 @@ class SetupType(StrEnum):
     GAP_CONTINUATION = "Gap continuation"
     MOMENTUM_BREAKOUT = "Momentum breakout"
     MEAN_REVERSION_WATCH = "Mean reversion watch"
+
+
+class PaperOrderSide(StrEnum):
+    BUY = "buy"
+    SELL = "sell"
+
+
+class PaperPositionStatus(StrEnum):
+    OPEN = "open"
+    CLOSED = "closed"
+
+
+class OperationStatusResponse(BaseModel):
+    success: bool = True
+    message: str

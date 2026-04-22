@@ -1,4 +1,5 @@
-from app.data.mock_market import MockMarketDataProvider
+from app.providers.base import TradingDataProvider
+from app.providers.registry import get_data_provider
 from app.schemas.market import (
     MarketBreadth,
     MarketIndexSnapshot,
@@ -12,8 +13,8 @@ from app.utils.time import utc_now_iso
 
 
 class MarketService:
-    def __init__(self, provider: MockMarketDataProvider | None = None) -> None:
-        self.provider = provider or MockMarketDataProvider()
+    def __init__(self, provider: TradingDataProvider | None = None) -> None:
+        self.provider = provider or get_data_provider()
 
     def get_market_overview(self) -> MarketOverviewResponse:
         overview = self.provider.get_market_overview()
@@ -38,7 +39,7 @@ class MarketService:
         )
 
     def get_market_movers(self) -> MarketMoversResponse:
-        movers = self.provider.get_top_movers()
+        movers = self.provider.get_market_movers()
 
         return MarketMoversResponse(
             timestamp=utc_now_iso(),

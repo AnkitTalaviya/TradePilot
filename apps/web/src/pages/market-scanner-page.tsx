@@ -1,16 +1,18 @@
 import { useState } from "react";
 import { Search } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { EmptyState } from "@/components/ui/empty-state";
-import { ErrorState } from "@/components/ui/error-state";
-import { LoadingState } from "@/components/ui/loading-state";
-import { RefreshButton } from "@/components/ui/refresh-button";
 import { PageHeader } from "@/components/layout/page-header";
 import { SectionCard } from "@/components/cards/section-card";
 import { DataTable } from "@/components/tables/data-table";
+import { Badge } from "@/components/ui/badge";
+import { EmptyState } from "@/components/ui/empty-state";
+import { ErrorState } from "@/components/ui/error-state";
+import { FeedbackNotice } from "@/components/ui/feedback-notice";
+import { LoadingState } from "@/components/ui/loading-state";
+import { OpportunityActionButtons } from "@/components/ui/opportunity-action-buttons";
+import { RefreshButton } from "@/components/ui/refresh-button";
+import { useOpportunityActions } from "@/hooks/use-opportunity-actions";
 import { useScanner } from "@/hooks/use-scanner";
 import {
-  formatCompactNumber,
   formatCurrency,
   formatRelativeVolume,
   formatSignedPercent
@@ -18,6 +20,7 @@ import {
 
 export function MarketScannerPage() {
   const scanner = useScanner();
+  const opportunityActions = useOpportunityActions();
   const [searchTerm, setSearchTerm] = useState("");
   const [sectorFilter, setSectorFilter] = useState("All sectors");
 
@@ -42,7 +45,7 @@ export function MarketScannerPage() {
       <PageHeader
         eyebrow="Scanner"
         title="Market Scanner"
-        description="The scanner now surfaces ranked candidates from the backend with score, setup, sentiment, and relative-volume context. Search and sector controls are intentionally lightweight so provider-backed filters can slot in later."
+        description="The scanner now doubles as an action surface: high-scoring candidates can be saved, dismissed, or routed into the default watchlist directly from the ranked table."
         actions={
           <div className="flex flex-wrap items-center gap-3">
             <Badge tone="info">{filteredItems.length} matches</Badge>
@@ -53,6 +56,14 @@ export function MarketScannerPage() {
           </div>
         }
       />
+
+      {opportunityActions.feedback ? (
+        <FeedbackNotice
+          tone={opportunityActions.feedback.tone}
+          message={opportunityActions.feedback.message}
+          onDismiss={opportunityActions.clearFeedback}
+        />
+      ) : null}
 
       <div className="grid gap-6 xl:grid-cols-[1.1fr,0.9fr]">
         <SectionCard
@@ -106,7 +117,7 @@ export function MarketScannerPage() {
               Results auto-refresh on a short interval so the page already behaves like a live workspace.
             </div>
             <div className="rounded-2xl border border-border/60 bg-background/40 p-4">
-              The next backend step can move filters server-side without changing the page shape.
+              Save, dismiss, and watchlist actions now create persistent state without leaving the scanner.
             </div>
           </div>
         </SectionCard>
@@ -114,7 +125,7 @@ export function MarketScannerPage() {
 
       <SectionCard
         title="Live scanner candidates"
-        description="Candidates below already reflect the initial scoring engine and news-aware ranking logic."
+        description="Candidates below already reflect the initial scoring engine, news-aware ranking logic, and persistent opportunity actions."
       >
         {scanner.isLoading && !scanner.data ? (
           <LoadingState label="Running scanner candidates..." />
@@ -131,7 +142,8 @@ export function MarketScannerPage() {
               { key: "setup", header: "Setup" },
               { key: "rvol", header: "RVOL" },
               { key: "sector", header: "Sector" },
-              { key: "news", header: "News", className: "whitespace-nowrap" }
+              { key: "news", header: "News", className: "whitespace-nowrap" },
+              { key: "actions", header: "Actions", className: "whitespace-nowrap" }
             ]}
             rows={filteredItems.map((item) => ({
               symbol: (
@@ -167,6 +179,18 @@ export function MarketScannerPage() {
                 <Badge tone="success">Linked</Badge>
               ) : (
                 <Badge tone="warning">Sparse</Badge>
+              ),
+              actions: (
+                <OpportunityActionButtons
+                  compact
+                  onSave={() => void opportunityActions.saveOpportunityAction(item.symbol)}
+                  onDismiss={() =>
+                    void opportunityActions.dismissOpportunityAction(item.symbol)
+                  }
+                  onAddToWatchlist={() =>
+                    void opportunityActions.addToDefaultWatchlist(item.symbol)
+                  }
+                />
               )
             }))}
           />
@@ -178,7 +202,7 @@ export function MarketScannerPage() {
         )}
         {scanner.data ? (
           <p className="mt-4 text-xs uppercase tracking-[0.18em] text-slate-500">
-            Latest refresh {formatCompactNumber(scanner.data.items.length)} candidates loaded
+            {scanner.data.items.length} candidates loaded from the active provider
           </p>
         ) : null}
       </SectionCard>

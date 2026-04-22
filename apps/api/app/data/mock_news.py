@@ -23,9 +23,15 @@ class MockNewsProvider:
         self._items = (
             RawNewsItem(
                 id="news-001",
-                headline="NVIDIA supply chain checks point to another firm AI rack demand quarter",
+                headline=(
+                    "NVIDIA supply chain checks point to another firm AI rack demand quarter"
+                ),
                 source="Reuters",
-                summary="Channel commentary suggests hyperscaler demand remains firm, reinforcing expectations for continued accelerator upside into the next enterprise refresh window.",
+                summary=(
+                    "Channel commentary suggests hyperscaler demand remains firm, "
+                    "reinforcing expectations for continued accelerator upside "
+                    "into the next enterprise refresh window."
+                ),
                 related_symbols=("NVDA", "SMCI"),
                 sentiment=SentimentLabel.BULLISH,
                 sentiment_score=84,
@@ -34,9 +40,15 @@ class MockNewsProvider:
             ),
             RawNewsItem(
                 id="news-002",
-                headline="Palantir expands defense analytics footprint with multi-year platform award",
+                headline=(
+                    "Palantir expands defense analytics footprint with multi-year platform award"
+                ),
                 source="Bloomberg",
-                summary="The contract expansion supports visibility for government revenue and keeps the platform narrative constructive after recent backlog commentary.",
+                summary=(
+                    "The contract expansion supports visibility for government "
+                    "revenue and keeps the platform narrative constructive "
+                    "after recent backlog commentary."
+                ),
                 related_symbols=("PLTR",),
                 sentiment=SentimentLabel.BULLISH,
                 sentiment_score=79,
@@ -45,9 +57,15 @@ class MockNewsProvider:
             ),
             RawNewsItem(
                 id="news-003",
-                headline="Robinhood option volumes rebound as retail activity accelerates into earnings",
+                headline=(
+                    "Robinhood option volumes rebound as retail activity accelerates into earnings"
+                ),
                 source="MarketWatch",
-                summary="Analysts are watching transaction revenue mix and customer engagement trends as options and crypto turnover improve from last quarter levels.",
+                summary=(
+                    "Analysts are watching transaction revenue mix and customer "
+                    "engagement trends as options and crypto turnover improve "
+                    "from last quarter levels."
+                ),
                 related_symbols=("HOOD",),
                 sentiment=SentimentLabel.BULLISH,
                 sentiment_score=73,
@@ -58,7 +76,11 @@ class MockNewsProvider:
                 id="news-004",
                 headline="Fed speakers keep the rate path data dependent as Treasury yields ease",
                 source="CNBC",
-                summary="Macro commentary was measured rather than directional, leaving risk assets constructive but still sensitive to incoming inflation and labor releases.",
+                summary=(
+                    "Macro commentary was measured rather than directional, "
+                    "leaving risk assets constructive but still sensitive to "
+                    "incoming inflation and labor releases."
+                ),
                 related_symbols=("SPY", "QQQ", "IWM"),
                 sentiment=SentimentLabel.NEUTRAL,
                 sentiment_score=54,
@@ -67,9 +89,15 @@ class MockNewsProvider:
             ),
             RawNewsItem(
                 id="news-005",
-                headline="AMD outlines next MI accelerator roadmap with broader cloud deployment targets",
+                headline=(
+                    "AMD outlines next MI accelerator roadmap with broader cloud deployment targets"
+                ),
                 source="The Wall Street Journal",
-                summary="Product messaging focused on model deployment scale, software cadence, and customer validation timelines across large cloud and enterprise accounts.",
+                summary=(
+                    "Product messaging focused on model deployment scale, "
+                    "software cadence, and customer validation timelines across "
+                    "large cloud and enterprise accounts."
+                ),
                 related_symbols=("AMD",),
                 sentiment=SentimentLabel.BULLISH,
                 sentiment_score=76,
@@ -78,9 +106,15 @@ class MockNewsProvider:
             ),
             RawNewsItem(
                 id="news-006",
-                headline="e.l.f. Beauty sees fresh target hikes after stronger specialty retail checks",
+                headline=(
+                    "e.l.f. Beauty sees fresh target hikes after stronger specialty retail checks"
+                ),
                 source="Barron's",
-                summary="Analyst commentary highlighted healthy sell-through trends, stable promotional cadence, and resilient category share gains heading into the next print.",
+                summary=(
+                    "Analyst commentary highlighted healthy sell-through "
+                    "trends, stable promotional cadence, and resilient "
+                    "category share gains heading into the next print."
+                ),
                 related_symbols=("ELF",),
                 sentiment=SentimentLabel.BULLISH,
                 sentiment_score=69,
@@ -89,9 +123,15 @@ class MockNewsProvider:
             ),
             RawNewsItem(
                 id="news-007",
-                headline="Energy complex softens after inventory data undercuts the near-term crude bid",
+                headline=(
+                    "Energy complex softens after inventory data undercuts the near-term crude bid"
+                ),
                 source="Financial Times",
-                summary="Lower crude enthusiasm pressured integrated energy names and reduced sector leadership just as growth groups regained sponsorship.",
+                summary=(
+                    "Lower crude enthusiasm pressured integrated energy names "
+                    "and reduced sector leadership just as growth groups "
+                    "regained sponsorship."
+                ),
                 related_symbols=("XOM",),
                 sentiment=SentimentLabel.BEARISH,
                 sentiment_score=36,
@@ -100,9 +140,15 @@ class MockNewsProvider:
             ),
             RawNewsItem(
                 id="news-008",
-                headline="Tesla margin debate returns ahead of delivery update and pricing commentary",
+                headline=(
+                    "Tesla margin debate returns ahead of delivery update and pricing commentary"
+                ),
                 source="Seeking Alpha",
-                summary="The setup remains active, but analysts are split on whether price actions can offset margin pressure and competitive discounting in the quarter.",
+                summary=(
+                    "The setup remains active, but analysts are split on "
+                    "whether price actions can offset margin pressure and "
+                    "competitive discounting in the quarter."
+                ),
                 related_symbols=("TSLA",),
                 sentiment=SentimentLabel.BEARISH,
                 sentiment_score=34,
@@ -111,9 +157,16 @@ class MockNewsProvider:
             ),
             RawNewsItem(
                 id="news-009",
-                headline="Uber advertising and membership initiatives continue to support platform monetization",
+                headline=(
+                    "Uber advertising and membership initiatives continue to "
+                    "support platform monetization"
+                ),
                 source="Yahoo Finance",
-                summary="Execution on newer monetization layers is helping the market focus on earnings durability instead of only ride-share volume growth.",
+                summary=(
+                    "Execution on newer monetization layers is helping the "
+                    "market focus on earnings durability instead of only "
+                    "ride-share volume growth."
+                ),
                 related_symbols=("UBER",),
                 sentiment=SentimentLabel.BULLISH,
                 sentiment_score=67,

@@ -16,11 +16,16 @@ def build_health_report() -> HealthResponse:
         services={
             "api": ServiceStatus(
                 status="online",
-                detail=f"FastAPI application shell is reachable with the {settings.data_provider} data provider.",
+                detail=(
+                    "FastAPI application shell is reachable with the "
+                    f"{settings.data_provider} data provider."
+                ),
             ),
             "database": ServiceStatus(
                 status="configured",
-                detail="SQLAlchemy async session factory is configured for PostgreSQL.",
+                detail=(
+                    "SQLAlchemy async session factory is configured for the active database URL."
+                ),
             ),
             "redis": ServiceStatus(
                 status="configured",

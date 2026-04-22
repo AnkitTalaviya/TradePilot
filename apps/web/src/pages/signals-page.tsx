@@ -1,22 +1,26 @@
+import { PageHeader } from "@/components/layout/page-header";
+import { SectionCard } from "@/components/cards/section-card";
 import { Badge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ErrorState } from "@/components/ui/error-state";
+import { FeedbackNotice } from "@/components/ui/feedback-notice";
 import { LoadingState } from "@/components/ui/loading-state";
+import { OpportunityActionButtons } from "@/components/ui/opportunity-action-buttons";
 import { RefreshButton } from "@/components/ui/refresh-button";
 import { ScoreBar } from "@/components/ui/score-bar";
-import { PageHeader } from "@/components/layout/page-header";
-import { SectionCard } from "@/components/cards/section-card";
 import { useOpportunities } from "@/hooks/use-opportunities";
+import { useOpportunityActions } from "@/hooks/use-opportunity-actions";
 
 export function SignalsPage() {
   const opportunities = useOpportunities();
+  const opportunityActions = useOpportunityActions();
 
   return (
     <div className="space-y-6">
       <PageHeader
         eyebrow="Opportunity Review"
         title="Signals"
-        description="Ranked opportunities now arrive from the backend with breakdown scores, explanations, warning flags, and confidence. This page is built to keep signals explainable rather than merely attractive."
+        description="Ranked opportunities now carry persistent actions as well as score breakdowns, explanations, and warnings, so the desk can move from review to portfolio intent without losing context."
         actions={
           <RefreshButton
             onClick={() => void opportunities.refresh()}
@@ -25,9 +29,17 @@ export function SignalsPage() {
         }
       />
 
+      {opportunityActions.feedback ? (
+        <FeedbackNotice
+          tone={opportunityActions.feedback.tone}
+          message={opportunityActions.feedback.message}
+          onDismiss={opportunityActions.clearFeedback}
+        />
+      ) : null}
+
       <SectionCard
         title="Ranked opportunities"
-        description="Each card below exposes the factors behind the composite score, along with the reasons and warnings the desk should actually care about."
+        description="Each card exposes the factors behind the composite score, along with the reasons, warnings, and desk actions attached to the setup."
       >
         {opportunities.isLoading && !opportunities.data ? (
           <LoadingState label="Scoring the current scanner universe..." />
@@ -56,6 +68,15 @@ export function SignalsPage() {
                     <p className="max-w-3xl text-sm leading-7 text-slate-300">
                       {item.explanation}
                     </p>
+                    <OpportunityActionButtons
+                      onSave={() => void opportunityActions.saveOpportunityAction(item.symbol)}
+                      onDismiss={() =>
+                        void opportunityActions.dismissOpportunityAction(item.symbol)
+                      }
+                      onAddToWatchlist={() =>
+                        void opportunityActions.addToDefaultWatchlist(item.symbol)
+                      }
+                    />
                     <div className="grid gap-4 md:grid-cols-[1.1fr,0.9fr]">
                       <div className="rounded-2xl border border-border/60 bg-surfaceAlt/40 p-4">
                         <p className="text-xs uppercase tracking-[0.2em] text-slate-500">

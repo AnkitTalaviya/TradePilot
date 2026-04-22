@@ -20,3 +20,6 @@ export type SetupType =
   | "Gap continuation"
   | "Momentum breakout"
   | "Mean reversion watch";
+
+export type PaperOrderSide = "buy" | "sell";
+export type PaperPositionStatus = "open" | "closed";

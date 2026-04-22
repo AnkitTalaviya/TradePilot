@@ -1,25 +1,26 @@
-from app.data.mock_market import MockMarketDataProvider
+from app.providers.base import TradingDataProvider
+from app.providers.registry import get_data_provider
 from app.schemas.scanner import ScannerCandidate, ScannerCandidatesResponse
 from app.services.news_service import NewsService
-from app.services.scoring import ScoreInput, rank_candidates, score_candidate
+from app.services.scoring import ScoredCandidate, ScoreInput, rank_candidates, score_candidate
 from app.utils.time import utc_now_iso
 
 
 class ScannerService:
     def __init__(
         self,
-        market_provider: MockMarketDataProvider | None = None,
+        provider: TradingDataProvider | None = None,
         news_service: NewsService | None = None,
     ) -> None:
-        self.market_provider = market_provider or MockMarketDataProvider()
-        self.news_service = news_service or NewsService()
+        self.provider = provider or get_data_provider()
+        self.news_service = news_service or NewsService(self.provider)
 
-    def build_ranked_candidates(self):
-        sector_strengths = self.market_provider.get_sector_strengths()
+    def build_ranked_candidates(self) -> list[ScoredCandidate]:
+        sector_strengths = self.provider.get_sector_strengths()
         news_signals = self.news_service.get_symbol_news_signals()
         scored_candidates = []
 
-        for item in self.market_provider.get_scanner_candidates():
+        for item in self.provider.get_scanner_candidates():
             news_signal = news_signals.get(item.symbol)
             sentiment_score = news_signal.sentiment_score if news_signal else 50
 
@@ -68,4 +69,11 @@ class ScannerService:
                 )
                 for item in ranked_candidates
             ],
+        )
+
+    def get_ranked_candidate(self, symbol: str) -> ScoredCandidate | None:
+        normalized_symbol = symbol.strip().upper()
+        return next(
+            (item for item in self.build_ranked_candidates() if item.symbol == normalized_symbol),
+            None,
         )
